@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Video Downloader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .download-btn {
+            transition: all 0.3s ease;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .loading-spinner {
+            border-top-color: #3498db;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .progress-bar {
+            width: 0%;
+            height: 4px;
+            background-color: #4CAF50;
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-purple-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <div class="flex justify-center items-center mb-4">
+                <i class="fas fa-video text-pink-500 text-4xl mr-3"></i>
+                <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">
+                    TikTok Video Downloader
+                </h1>
+            </div>
+            <p class="text-gray-600 text-lg">Download TikTok videos without watermarks</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+            <div class="mb-6">
+                <label for="tiktok-url" class="block text-lg font-medium text-gray-700 mb-2">
+                    Enter TikTok Video URL
+                </label>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input 
+                        type="url" 
+                        id="tiktok-url" 
+                        placeholder="https://www.tiktok.com/@username/video/..." 
+                        class="flex-grow px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    >
+                    <button 
+                        id="download-btn" 
+                        class="download-btn bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-3 rounded-lg font-semibold flex items-center justify-center"
+                    >
+                        <i class="fas fa-download mr-2"></i>
+                        Download
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div id="progress-container" class="mb-6 hidden">
+                <div class="bg-gray-200 rounded-full h-4">
+                    <div id="progress-bar" class="progress-bar bg-gradient-to-r from-green-400 to-blue-500 h-4 rounded-full"></div>
+                </div>
+                <p id="progress-text" class="text-center mt-2 text-gray-600">Processing your video...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="hidden">
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
+                        <div>
+                            <h3 id="video-title" class="font-medium text-green-800"></h3>
+                            <p id="video-size" class="text-sm text-green-600"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <button 
+                        id="download-link" 
+                        class="download-btn bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white px-6 py-3 rounded-lg font-semibold flex items-center"
+                    >
+                        <i class="fas fa-cloud-download-alt mr-2"></i>
+                        Save Video
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="hidden bg-red-50 border border-red-200 rounded-lg p-4">
+                <div class="flex items-center">
+                    <i class="fas fa-exclamation-triangle text-red-500 text-xl mr-3"></i>
+                    <p id="error-text" class="text-red-800"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-ban text-pink-500 text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-lg mb-2">No Watermark</h3>
+                <p class="text-gray-600 text-sm">Download videos without TikTok's watermark</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-bolt text-purple-500 text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-lg mb-2">Fast Download</h3>
+                <p class="text-gray-600 text-sm">Quick and efficient video downloading</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-mobile-alt text-indigo-500 text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-lg mb-2">Mobile Friendly</h3>
+                <p class="text-gray-600 text-sm">Works perfectly on all devices</p>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">How to Use</h2>
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <div class="bg-pink-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">1</div>
+                    <p class="text-gray-700">Open TikTok app and find the video you want to download</p>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-pink-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">2</div>
+                    <p class="text-gray-700">Tap the share button and select "Copy Link"</p>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-pink-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">3</div>
+                    <p class="text-gray-700">Paste the link in the input field above</p>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-pink-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">4</div>
+                    <p class="text-gray-700">Click "Download" and wait for processing to complete</p>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-pink-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">5</div>
+                    <p class="text-gray-700">Click "Save Video" to download your TikTok video</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 text-gray-600">
+            <p>&copy; 2023 TikTok Video Downloader. This tool is for educational purposes only.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const downloadBtn = document.getElementById('download-btn');
+            const tiktokUrlInput = document.getElementById('tiktok-url');
+            const progressContainer = document.getElementById('progress-container');
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            const resultsDiv = document.getElementById('results');
+            const errorMessage = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+            const videoTitle = document.getElementById('video-title');
+            const videoSize = document.getElementById('video-size');
+            const downloadLink = document.getElementById('download-link');
+
+            // Simulate progress bar animation
+            function simulateProgress() {
+                let width = 0;
+                const interval = setInterval(() => {
+                    if (width >= 100) {
+                        clearInterval(interval);
+                    } else {
+                        width += Math.random() * 15;
+                        if (width > 100) width = 100;
+                        progressBar.style.width = width + '%';
+                    }
+                }, 200);
+                return interval;
+            }
+
+            downloadBtn.addEventListener('click', async function() {
+                const url = tiktokUrlInput.value.trim();
+                
+                if (!url) {
+                    showError('Please enter a TikTok URL');
+                    return;
+                }
+
+                // Reset UI
+                resetUI();
+                
+                // Show progress
+                progressContainer.classList.remove('hidden');
+                
+                // Simulate progress
+                const progressInterval = simulateProgress();
+
+                try {
+                    const response = await fetch('/download', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ url: url })
+                    });
+
+                    const data = await response.json();
+
+                    clearInterval(progressInterval);
+                    progressBar.style.width = '100%';
+
+                    if (data.success) {
+                        // Hide progress and show results
+                        progressContainer.classList.add('hidden');
+                        resultsDiv.classList.remove('hidden');
+                        
+                        videoTitle.textContent = data.title;
+                        videoSize.textContent = `Size: ${(data.filesize / (1024 * 1024)).toFixed(2)} MB`;
+                        
+                        // Set download link
+                        downloadLink.href = `/get_video/${data.filename}`;
+                        downloadLink.download = `${data.title.replace(/[^a-zA-Z0-9]/g, '_')}.mp4`;
+                    } else {
+                        throw new Error(data.error || 'Unknown error occurred');
+                    }
+                } catch (error) {
+                    clearInterval(progressInterval);
+                    progressContainer.classList.add('hidden');
+                    showError(error.message);
+                }
+            });
+
+            function showError(message) {
+                errorText.textContent = message;
+                errorMessage.classList.remove('hidden');
+                
+                // Auto-hide error after 5 seconds
+                setTimeout(() => {
+                    errorMessage.classList.add('hidden');
+                }, 5000);
+            }
+
+            function resetUI() {
+                resultsDiv.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+                progressBar.style.width = '0%';
+            }
+
+            // Allow pressing Enter to trigger download
+            tiktokUrlInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    downloadBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
